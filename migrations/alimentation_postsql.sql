@@ -217,3 +217,7 @@ INSERT INTO P09_COLLECTION (collect_id, vers_id, collect_qtt) VALUES
      WHERE vers_descrip = '2 euros Portugal - type standard'),
     2
 );
+
+
+
+SELECT * from P09_COLLECTIONNEUR;
