@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emission{% endblock %}
+
+{% block body %}
+    <h1>Emission</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ emission.id }}</td>
+            </tr>
+            <tr>
+                <th>Emiss_nom</th>
+                <td>{{ emission.emissNom }}</td>
+            </tr>
+            <tr>
+                <th>Emiss_annee</th>
+                <td>{{ emission.emissAnnee }}</td>
+            </tr>
+            <tr>
+                <th>Emiss_atelier</th>
+                <td>{{ emission.emissAtelier }}</td>
+            </tr>
+            <tr>
+                <th>Emiss_qtt</th>
+                <td>{{ emission.emissQtt }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_emission_index') }}">back to list</a>
+
+    <a href="{{ path('app_emission_edit', {'id': emission.id}) }}">edit</a>
+
+    {{ include('emission/_delete_form.html.twig') }}
+{% endblock %}

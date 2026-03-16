@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\PieceRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: PieceRepository::class)]
+class Piece
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $piece_lib = null;
+
+    #[ORM\Column]
+    private ?float $piece_val_mon = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getPieceLib(): ?string
+    {
+        return $this->piece_lib;
+    }
+
+    public function setPieceLib(string $piece_lib): static
+    {
+        $this->piece_lib = $piece_lib;
+
+        return $this;
+    }
+
+    public function getPieceValMon(): ?float
+    {
+        return $this->piece_val_mon;
+    }
+
+    public function setPieceValMon(float $piece_val_mon): static
+    {
+        $this->piece_val_mon = $piece_val_mon;
+
+        return $this;
+    }
+}

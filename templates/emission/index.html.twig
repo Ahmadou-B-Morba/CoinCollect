@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emission index{% endblock %}
+
+{% block body %}
+    <h1>Emission index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Emiss_nom</th>
+                <th>Emiss_annee</th>
+                <th>Emiss_atelier</th>
+                <th>Emiss_qtt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for emission in emissions %}
+            <tr>
+                <td>{{ emission.id }}</td>
+                <td>{{ emission.emissNom }}</td>
+                <td>{{ emission.emissAnnee }}</td>
+                <td>{{ emission.emissAtelier }}</td>
+                <td>{{ emission.emissQtt }}</td>
+                <td>
+                    <a href="{{ path('app_emission_show', {'id': emission.id}) }}">show</a>
+                    <a href="{{ path('app_emission_edit', {'id': emission.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_emission_new') }}">Create new</a>
+{% endblock %}
