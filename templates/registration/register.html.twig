@@ -8,11 +8,22 @@
     {{ form_errors(registrationForm) }}
 
     {{ form_start(registrationForm) }}
+        {# Ajout du Prénom #}
+        {{ form_row(registrationForm.prenom) }}
+
+        {# Ajout du Nom #}
+        {{ form_row(registrationForm.nom) }}
+
         {{ form_row(registrationForm.email) }}
+
         {{ form_row(registrationForm.plainPassword, {
             label: 'Password'
         }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+
+        {# On affiche agreeTerms seulement si tu l'as gardé dans le FormType #}
+        {% if registrationForm.agreeTerms is defined %}
+            {{ form_row(registrationForm.agreeTerms) }}
+        {% endif %}
 
         <button type="submit" class="btn">Register</button>
     {{ form_end(registrationForm) }}
