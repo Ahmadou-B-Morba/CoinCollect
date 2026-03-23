@@ -42,15 +42,16 @@ class LoginControllerAuthenticator extends AbstractLoginFormAuthenticator
         );
     }
 
+    // src/Security/LoginControllerAuthenticator.php
+
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
         if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
             return new RedirectResponse($targetPath);
         }
 
-        // For example:
-        // return new RedirectResponse($this->urlGenerator->generate('some_route'));
-        throw new \Exception('TODO: provide a valid redirect inside '.__FILE__);
+        // Redirige vers la page d'accueil (app_home) ou la collection (app_collection_index)
+        return new RedirectResponse($this->urlGenerator->generate('app_home'));
     }
 
     protected function getLoginUrl(Request $request): string
