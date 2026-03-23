@@ -1,30 +1,91 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Register{% endblock %}
+{% block title %}Inscription - CoinCollect{% endblock %}
 
 {% block body %}
-    <h1>Register</h1>
 
-    {{ form_errors(registrationForm) }}
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🪙 CoinCollect</div>
+    <div class="nav-links">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_login') }}" class="nav-login">Login</a>
+    </div>
+</nav>
 
-    {{ form_start(registrationForm) }}
-        {# Ajout du Prénom #}
-        {{ form_row(registrationForm.prenom) }}
+<!-- PAGE INSCRIPTION -->
+<div class="register-page">
+    <div class="register-container">
 
-        {# Ajout du Nom #}
-        {{ form_row(registrationForm.nom) }}
+        <!-- HEADER -->
+        <div class="register-header">
+            <div class="register-icon">📝</div>
+            <h1>Créer un compte</h1>
+            <p>Rejoignez la communauté des collectionneurs</p>
+        </div>
 
-        {{ form_row(registrationForm.email) }}
+        <!-- ERREURS GLOBALES -->
+        {{ form_errors(registrationForm) }}
 
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
+        <!-- FORMULAIRE -->
+        {{ form_start(registrationForm, {'attr': {'class': 'register-form'}}) }}
 
-        {# On affiche agreeTerms seulement si tu l'as gardé dans le FormType #}
-        {% if registrationForm.agreeTerms is defined %}
-            {{ form_row(registrationForm.agreeTerms) }}
-        {% endif %}
+            <div class="form-row-double">
+                <div class="form-group">
+                    <label>👤 Prénom</label>
+                    {{ form_widget(registrationForm.prenom, {
+                        'attr': {'placeholder': 'Votre prénom', 'class': 'form-input'}
+                    }) }}
+                    {{ form_errors(registrationForm.prenom) }}
+                </div>
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+                <div class="form-group">
+                    <label>👤 Nom</label>
+                    {{ form_widget(registrationForm.nom, {
+                        'attr': {'placeholder': 'Votre nom', 'class': 'form-input'}
+                    }) }}
+                    {{ form_errors(registrationForm.nom) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>📧 Email</label>
+                {{ form_widget(registrationForm.email, {
+                    'attr': {'placeholder': 'votre@email.com', 'class': 'form-input'}
+                }) }}
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <div class="form-group">
+                <label>🔑 Mot de passe</label>
+                {{ form_widget(registrationForm.plainPassword, {
+                    'attr': {'placeholder': '••••••••', 'class': 'form-input'}
+                }) }}
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            {% if registrationForm.agreeTerms is defined %}
+                <div class="form-group terms">
+                    {{ form_widget(registrationForm.agreeTerms) }}
+                    <label>J'accepte les conditions d'utilisation</label>
+                    {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn-submit">
+                ✅ Créer mon compte
+            </button>
+
+            <div class="divider">
+                <span>Déjà un compte ?</span>
+            </div>
+
+            <a href="{{ path('app_login') }}" class="btn-register">
+                🔓 Se connecter
+            </a>
+
+        {{ form_end(registrationForm) }}
+
+    </div>
+</div>
+
 {% endblock %}

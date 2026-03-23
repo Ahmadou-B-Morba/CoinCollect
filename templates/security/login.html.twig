@@ -1,36 +1,91 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Log in!{% endblock %}
+{% block title %}Connexion - CoinCollect{% endblock %}
 
 {% block body %}
-<form method="post">
-    {% if error %}
-        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-    {% endif %}
 
-    {% if app.user %}
-        <div class="mb-3">
-            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🪙 CoinCollect</div>
+    <div class="nav-links">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_login') }}" class="nav-login">Login</a>
+    </div>
+</nav>
+
+<!-- PAGE LOGIN -->
+<div class="login-page">
+    <div class="login-container">
+
+        <!-- HEADER -->
+        <div class="login-header">
+            <div class="login-icon">🪙</div>
+            <h1>Bienvenue</h1>
+            <p>Connectez-vous à votre espace collectionneur</p>
         </div>
-    {% endif %}
 
-    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-    <label for="inputEmail">Email</label>
-    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
-    <label for="inputPassword">Password</label>
-    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
-    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        <!-- ERREUR -->
+        {% if error %}
+            <div class="alert-error">
+                ⚠️ {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
 
-    <div class="checkbox mb-3">
-        <label>
-            <input type="checkbox" name="_remember_me"> Remember me
-        </label>
+        <!-- DÉJÀ CONNECTÉ -->
+        {% if app.user %}
+            <div class="alert-success">
+                ✅ Connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>
+                — <a href="{{ logout_path() }}">Se déconnecter</a>
+            </div>
+        {% endif %}
+
+        <!-- FORMULAIRE -->
+        <form method="post">
+
+            <div class="form-group">
+                <label for="inputEmail">📧 Email</label>
+                <input type="email"
+                       value="{{ last_username }}"
+                       name="email"
+                       id="inputEmail"
+                       autocomplete="email"
+                       required autofocus
+                       placeholder="votre@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="inputPassword">🔑 Mot de passe</label>
+                <input type="password"
+                       name="password"
+                       id="inputPassword"
+                       autocomplete="current-password"
+                       required
+                       placeholder="••••••••">
+            </div>
+
+            <input type="hidden" name="_csrf_token"
+                   data-controller="csrf-protection"
+                   value="{{ csrf_token('authenticate') }}">
+
+            <div class="form-group remember">
+                <input type="checkbox" name="_remember_me" id="remember_me">
+                <label for="remember_me">Se souvenir de moi</label>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                🔓 Se connecter
+            </button>
+
+            <div class="divider">
+                <span>Pas encore de compte ?</span>
+            </div>
+
+            <a href="{{ path('app_register') }}" class="btn-register">
+                ✏️ S'inscrire sur le site
+            </a>
+
+        </form>
+
     </div>
+</div>
 
-    <div   class="btn btn-lg btn-primary" style="margin-top: 15px; text-align: center;">
-        S'inscrire sur le site
-    <a href="{{ path('app_register') }}">S'inscrire</a>
-    </div>
-
-</form>
 {% endblock %}
