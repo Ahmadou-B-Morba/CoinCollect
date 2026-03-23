@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit VersionEmiss{% endblock %}
+
+{% block body %}
+    <h1>Edit VersionEmiss</h1>
+
+    {{ include('versionemiss/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_versionemiss_index') }}">back to list</a>
+
+    {{ include('versionemiss/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Collections{% endblock %}
+
+{% block body %}
+    <h1>Collections</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ collection.id }}</td>
+            </tr>
+            <tr>
+                <th>Collection_qtt</th>
+                <td>{{ collection.collectionQtt }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_collection_index') }}">back to list</a>
+
+    <a href="{{ path('app_collection_edit', {'id': collection.id}) }}">edit</a>
+
+    {{ include('collection/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Version index{% endblock %}
+
+{% block body %}
+    <h1>Version index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Vers_ed_lim</th>
+                <th>Vers_descrip</th>
+                <th>Vers_type</th>
+                <th>Vers_diam_pc</th>
+                <th>Vers_met_pc</th>
+                <th>Vers_tranc_pc</th>
+                <th>Vers_mass_pc</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for version in versions %}
+            <tr>
+                <td>{{ version.id }}</td>
+                <td>{{ version.versEdLim ? 'Yes' : 'No' }}</td>
+                <td>{{ version.versDescrip }}</td>
+                <td>{{ version.versType }}</td>
+                <td>{{ version.versDiamPc }}</td>
+                <td>{{ version.versMetPc }}</td>
+                <td>{{ version.versTrancPc }}</td>
+                <td>{{ version.versMassPc }}</td>
+                <td>
+                    <a href="{{ path('app_version_show', {'id': version.id}) }}">show</a>
+                    <a href="{{ path('app_version_edit', {'id': version.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_version_new') }}">Create new</a>
+{% endblock %}
