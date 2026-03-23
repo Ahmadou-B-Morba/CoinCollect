@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\VersionRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: VersionRepository::class)]
@@ -41,6 +43,17 @@ class Version
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
     private ?Pays $pays_id = null;
+
+    /**
+     * @var Collection<int, Collections>
+     */
+    #[ORM\OneToMany(targetEntity: Collections::class, mappedBy: 'vers_id', orphanRemoval: true)]
+    private Collection $collections;
+
+    public function __construct()
+    {
+        $this->collections = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -151,6 +164,36 @@ class Version
     public function setPaysId(?Pays $pays_id): static
     {
         $this->pays_id = $pays_id;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Collections>
+     */
+    public function getCollections(): Collection
+    {
+        return $this->collections;
+    }
+
+    public function addCollection(Collections $collection): static
+    {
+        if (!$this->collections->contains($collection)) {
+            $this->collections->add($collection);
+            $collection->setVersId($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCollection(Collections $collection): static
+    {
+        if ($this->collections->removeElement($collection)) {
+            // set the owning side to null (unless already changed)
+            if ($collection->getVersId() === $this) {
+                $collection->setVersId(null);
+            }
+        }
 
         return $this;
     }

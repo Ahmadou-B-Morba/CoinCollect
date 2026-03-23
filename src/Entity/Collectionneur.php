@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\CollectionneurRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -38,6 +40,17 @@ class Collectionneur implements UserInterface, PasswordAuthenticatedUserInterfac
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $prenom = null;
+
+    /**
+     * @var Collection<int, Collections>
+     */
+    #[ORM\OneToMany(targetEntity: Collections::class, mappedBy: 'collect_id', orphanRemoval: true)]
+    private Collection $collections;
+
+    public function __construct()
+    {
+        $this->collections = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -140,6 +153,36 @@ class Collectionneur implements UserInterface, PasswordAuthenticatedUserInterfac
     public function setPrenom(string $prenom): static
     {
         $this->prenom = $prenom;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Collections>
+     */
+    public function getCollections(): Collection
+    {
+        return $this->collections;
+    }
+
+    public function addCollection(Collections $collection): static
+    {
+        if (!$this->collections->contains($collection)) {
+            $this->collections->add($collection);
+            $collection->setCollectId($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCollection(Collections $collection): static
+    {
+        if ($this->collections->removeElement($collection)) {
+            // set the owning side to null (unless already changed)
+            if ($collection->getCollectId() === $this) {
+                $collection->setCollectId(null);
+            }
+        }
 
         return $this;
     }
