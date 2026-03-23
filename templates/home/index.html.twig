@@ -13,8 +13,7 @@
         <a href="#stats">Statistiques</a>
         <a href="#apropos">À propos</a>
         <a href="#contact">Contact</a>
-        <a href="#contact">Login</a>
-    </div>
+        <a href="{{ path('app_login') }}" class="nav-login">Login</a></div>
 </nav>
 
 <!-- ===== HERO ===== -->
@@ -54,6 +53,14 @@
     <h2>Quelques pièces de notre collection</h2>
     <p class="section-subtitle">Une sélection de pièces rares à travers l'histoire</p>
     <div class="pieces-grid">
+
+        <div class="piece-card">
+            <div class="piece-img">🦅</div>
+            <h3>Piece Euro</h3>
+            <p>Union Européenne - 1921</p>
+            <span class="badge">Rare</span>
+        </div>
+
         <div class="piece-card">
             <div class="piece-img">🏛️</div>
             <h3>Pièce Romaine</h3>
@@ -65,12 +72,6 @@
             <h3>Napoléon Or</h3>
             <p>France - 1812</p>
             <span class="badge">Historique</span>
-        </div>
-        <div class="piece-card">
-            <div class="piece-img">🦅</div>
-            <h3>Dollar Argent</h3>
-            <p>États-Unis - 1921</p>
-            <span class="badge">Rare</span>
         </div>
         <div class="piece-card">
             <div class="piece-img">⚜️</div>
