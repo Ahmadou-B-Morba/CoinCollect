@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil
+{% endblock %}
+
+{% block body %}
+	<h1>Accueil</h1>
+
+	<p>
+		<a href="{{ path('app_piece_index') }}">Gérer les pièces</a>
+	</p>
+	<p>
+		<a href="{{ path('app_pays_index') }}">Gérer les pays</a>
+	</p>
+	<p>
+		<a href="{{ path('app_emission_index') }}">Gérer les émissions</a>
+	</p>
+	<p>
+		<a href="{{ path('app_collectionneur_index') }}">Gérer les collectionneurs</a>
+	</p>
+{% endblock %}
