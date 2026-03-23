@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Version{% endblock %}
+
+{% block body %}
+    <h1>Version</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ version.id }}</td>
+            </tr>
+            <tr>
+                <th>Vers_ed_lim</th>
+                <td>{{ version.versEdLim ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Vers_descrip</th>
+                <td>{{ version.versDescrip }}</td>
+            </tr>
+            <tr>
+                <th>Vers_type</th>
+                <td>{{ version.versType }}</td>
+            </tr>
+            <tr>
+                <th>Vers_diam_pc</th>
+                <td>{{ version.versDiamPc }}</td>
+            </tr>
+            <tr>
+                <th>Vers_met_pc</th>
+                <td>{{ version.versMetPc }}</td>
+            </tr>
+            <tr>
+                <th>Vers_tranc_pc</th>
+                <td>{{ version.versTrancPc }}</td>
+            </tr>
+            <tr>
+                <th>Vers_mass_pc</th>
+                <td>{{ version.versMassPc }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_version_index') }}">back to list</a>
+
+    <a href="{{ path('app_version_edit', {'id': version.id}) }}">edit</a>
+
+    {{ include('version/_delete_form.html.twig') }}
+{% endblock %}
