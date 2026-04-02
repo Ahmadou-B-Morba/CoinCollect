@@ -39,24 +39,18 @@ class RegistrationFormType extends AbstractType
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'mapped' => false,
-                'first_options' => [
-                    'label' => 'Mot de passe',
-                    'attr' => ['placeholder' => 'Votre mot de passe']
-                ],
-                'second_options' => [
-                    'label' => 'Confirmer le mot de passe',
-                    'attr' => ['placeholder' => 'Confirmez votre mot de passe']
-                ],
-                'invalid_message' => 'Les mots de passe ne correspondent pas.',
+                'attr' => ['autocomplete' => 'new-password'],
+                'first_options'  => ['label' => false],
+                'second_options' => ['label' => false],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Veuillez entrer un mot de passe',
-                    ]),
-                    new Length([
-                        'min' => 6,
-                        'minMessage' => 'Minimum {{ limit }} caractères',
-                        'max' => 4096,
-                    ]),
+                    new NotBlank(
+                        message: 'Please enter a password',
+                    ),
+                    new Length(
+                        min: 6,
+                        minMessage: 'Your password should be at least {{ limit }} characters',
+                        max: 4096,
+                    ),
                 ],
             ])
         ;

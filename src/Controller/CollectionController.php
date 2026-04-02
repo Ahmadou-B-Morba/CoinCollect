@@ -32,7 +32,7 @@ final class CollectionController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($collection);
             $entityManager->flush();
-
+            
             return $this->redirectToRoute('app_collection_index', [], Response::HTTP_SEE_OTHER);
         }
 
