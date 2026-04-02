@@ -16,7 +16,7 @@
 			<a href="#contact">Contact</a>
 		
 			{% if app.user %}
-				<span class="nav-user">
+				<span class="nav-login">
 					{{ app.user.prenom ?? 'User' }} {{ app.user.nom ?? '' }}
 				</span>
 				<a href="{{ path('app_logout') }}" class="nav-login">Logout</a>
