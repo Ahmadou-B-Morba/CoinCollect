@@ -22,7 +22,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .logo {
@@ -30,6 +30,15 @@ body {
     font-weight: bold;
     color: #f0c040;
     letter-spacing: 1px;
+}
+
+.logo a:visited {
+    color: #f0c040;
+}
+
+.logo a:hover {
+    color: #f0c040;
+    text-decoration: none;
 }
 
 .nav-links a {
@@ -91,7 +100,7 @@ body {
 
 .btn-primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(240,192,64,0.4);
+    box-shadow: 0 8px 20px rgba(240, 192, 64, 0.4);
 }
 
 .btn-secondary {
@@ -124,7 +133,7 @@ body {
     flex-direction: column;
     align-items: center;
     padding: 30px 60px;
-    border-right: 1px solid rgba(0,0,0,0.1);
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .stat:last-child {
@@ -174,14 +183,14 @@ body {
     background: white;
     border-radius: 15px;
     padding: 30px 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s, box-shadow 0.3s;
     text-align: center;
 }
 
 .piece-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
 .piece-img {
@@ -269,9 +278,17 @@ body {
 }
 
 @keyframes spin {
-    0%   { transform: rotateY(0deg); }
-    50%  { transform: rotateY(90deg); }
-    100% { transform: rotateY(0deg); }
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    50% {
+        transform: rotateY(90deg);
+    }
+
+    100% {
+        transform: rotateY(0deg);
+    }
 }
 
 /* ===== CONTACT ===== */
@@ -301,12 +318,12 @@ body {
 }
 
 .contact-item {
-    background: rgba(255,255,255,0.08);
+    background: rgba(255, 255, 255, 0.08);
     padding: 20px 35px;
     border-radius: 10px;
     font-size: 1rem;
     color: #eee;
-    border: 1px solid rgba(240,192,64,0.3);
+    border: 1px solid rgba(240, 192, 64, 0.3);
 }
 
 /* ===== FOOTER ===== */
@@ -343,13 +360,38 @@ footer {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-    .navbar { padding: 15px 20px; flex-direction: column; gap: 15px; }
-    .hero-content h1 { font-size: 2rem; }
-    .stat { padding: 20px 30px; }
-    .galerie, .apropos, .contact { padding: 60px 20px; }
-    .apropos-content { flex-direction: column; }
-    .footer-content { flex-direction: column; text-align: center; }
-    .footer-links a { margin: 0 10px; }
+    .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .stat {
+        padding: 20px 30px;
+    }
+
+    .galerie,
+    .apropos,
+    .contact {
+        padding: 60px 20px;
+    }
+
+    .apropos-content {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links a {
+        margin: 0 10px;
+    }
 }
 
 /* Style spécial pour le bouton Login dans la navbar */
@@ -377,7 +419,7 @@ footer {
     padding: 50px 40px;
     width: 100%;
     max-width: 420px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 .login-header {
@@ -392,8 +434,15 @@ footer {
 }
 
 @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(-10px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 .login-header h1 {
@@ -434,7 +483,7 @@ footer {
 .form-group input[type="email"]:focus,
 .form-group input[type="password"]:focus {
     border-color: #f0c040;
-    box-shadow: 0 0 0 3px rgba(240,192,64,0.2);
+    box-shadow: 0 0 0 3px rgba(240, 192, 64, 0.2);
 }
 
 .form-group.remember {
@@ -487,8 +536,13 @@ footer {
     background: #eee;
 }
 
-.divider::before { left: 0; }
-.divider::after  { right: 0; }
+.divider::before {
+    left: 0;
+}
+
+.divider::after {
+    right: 0;
+}
 
 .divider span {
     color: #aaa;

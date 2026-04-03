@@ -7,17 +7,20 @@
 
 	<!-- ===== NAVBAR ===== -->
 	<nav class="navbar">
-		<div class="logo">🪙 CoinCollect</div>
+		<div class="logo">
+			<a href="{{ path('app_home') }}">🪙 CoinCollect</a>
+		</div>
 		<div class="nav-links">
 			<a href="{{ path('app_home') }}">Accueil</a>
 			<a href="#galerie">Galerie</a>
 			<a href="#stats">Statistiques</a>
 			<a href="#apropos">À propos</a>
 			<a href="#contact">Contact</a>
-		
+
 			{% if app.user %}
 				<span class="nav-login">
-					{{ app.user.prenom ?? 'User' }} {{ app.user.nom ?? '' }}
+					{{ app.user.prenom ?? 'User' }}
+					{{ app.user.nom ?? '' }}
 				</span>
 				<a href="{{ path('app_logout') }}" class="nav-login">Logout</a>
 			{% else %}
@@ -125,8 +128,8 @@
 				<h2>À propos de CoinCollect</h2>
 				<p>
 					CoinCollect est une plateforme dédiée aux passionnés de numismatique.
-																																																	                Notre mission est de vous permettre de cataloguer, gérer et partager
-																																																	                votre collection de pièces de monnaie en toute simplicité.
+																																																						                Notre mission est de vous permettre de cataloguer, gérer et partager
+																																																						                votre collection de pièces de monnaie en toute simplicité.
 				</p>
 				<ul class="features-list">
 					<li>✅ Cataloguez vos pièces par pays, époque et valeur</li>
