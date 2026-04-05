@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Collectionneur;
 use App\Repository\PieceRepository;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -45,6 +46,21 @@ class Piece
     {
         $this->piece_val_mon = $piece_val_mon;
 
+        return $this;
+    }
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Collectionneur $createdBy = null;
+
+    public function getCreatedBy(): ?Collectionneur
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(?Collectionneur $createdBy): static
+    {
+        $this->createdBy = $createdBy;
         return $this;
     }
 }

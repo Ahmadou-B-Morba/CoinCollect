@@ -28,7 +28,7 @@ class VersionType extends AbstractType
             ])
             ->add('pays_id', EntityType::class, [
                 'class' => Pays::class,
-                'choice_label' => 'id',
+                'choice_label' => 'pays_nom',
             ])
         ;
     }

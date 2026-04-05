@@ -1,19 +1,24 @@
 <?php
-
 namespace App\Form;
 
 use App\Entity\Piece;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class PieceType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('piece_lib')
-            ->add('piece_val_mon')
+            ->add('piece_lib', TextType::class, ['label' => 'Libellé'])
+            ->add('piece_val_mon', NumberType::class, ['label' => 'Valeur (€)'])
+            ->add('version', VersionType::class, [
+                'mapped' => false,
+                'label' => false,
+            ])
         ;
     }
 

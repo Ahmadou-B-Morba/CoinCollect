@@ -25,23 +25,32 @@ final class PieceController extends AbstractController
 
     #[Route('/new', name: 'app_piece_new', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_USER')]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, PieceRepository $pieceRepository): Response
     {
         $piece = new Piece();
         $form = $this->createForm(PieceType::class, $piece);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            $piece->setCreatedBy($this->getUser());
+
             $entityManager->persist($piece);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_piece_index', [], Response::HTTP_SEE_OTHER);
+            $version = $form->get('version')->getData();
+            $version->setPieceId($piece);
+
+            $entityManager->persist($version);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_piece_new', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('piece/new.html.twig', [
             'piece' => $piece,
             'form' => $form,
-        ]);
+            'pieces' => $pieceRepository->findBy(['createdBy' => $this->getUser()]),        ]);
     }
 
     #[Route('/{id}', name: 'app_piece_show', methods: ['GET'])]
