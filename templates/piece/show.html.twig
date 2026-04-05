@@ -1,30 +1,46 @@
 {% extends 'base.html.twig' %}
+{% block title %}{{ piece.pieceLib }} - CoinCollect{% endblock %}
 
-{% block title %}Piece{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/piece.css') }}">
+{% endblock %}
 
 {% block body %}
-    <h1>Piece</h1>
+<nav class="navbar">
+    <div class="logo"><a href="{{ path('app_home') }}">🪙 CoinCollect</a></div>
+    <div class="nav-links">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_piece_index') }}">Galerie</a>
+        {% if app.user %}
+            <a href="{{ path('app_piece_new') }}" class="nav-login">+ Ajouter</a>
+            <a href="{{ path('app_logout') }}" class="nav-login">Logout</a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="nav-login">Login</a>
+        {% endif %}
+    </div>
+</nav>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ piece.id }}</td>
-            </tr>
-            <tr>
-                <th>Piece_lib</th>
-                <td>{{ piece.pieceLib }}</td>
-            </tr>
-            <tr>
-                <th>Piece_val_mon</th>
-                <td>{{ piece.pieceValMon }}</td>
-            </tr>
-        </tbody>
-    </table>
+<div class="piece-page">
+    <div class="piece-section">
+        <h2>🪙 {{ piece.pieceLib }}</h2>
+        <div class="piece-form-grid">
+            <div class="piece-form-group">
+                <label>Libellé</label>
+                <p style="color:#eee;">{{ piece.pieceLib }}</p>
+            </div>
+            <div class="piece-form-group">
+                <label>Valeur</label>
+                <p style="color:#f0c040; font-weight:bold;">{{ piece.pieceValMon }} €</p>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_piece_index') }}">back to list</a>
-
-    <a href="{{ path('app_piece_edit', {'id': piece.id}) }}">edit</a>
-
-    {{ include('piece/_delete_form.html.twig') }}
+    <div style="display:flex; gap:1rem; margin-top:1rem;">
+        <a href="{{ path('app_piece_index') }}" class="btn-edit">← Retour à la galerie</a>
+        {% if app.user %}
+            <a href="{{ path('app_piece_edit', {'id': piece.id}) }}" class="btn-piece-submit" style="text-decoration:none;">✏️ Modifier</a>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

@@ -1,0 +1,131 @@
+/* ===== PAGE GALERIE ===== */
+
+.galerie-page {
+    max-width: 1100px;
+    margin: 6rem auto 2rem;
+    padding: 0 1rem;
+}
+
+.galerie-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.galerie-header h1 {
+    font-size: 2.5rem;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+}
+
+.galerie-header p {
+    color: #888;
+    font-size: 1.05rem;
+}
+
+/* ===== GRID ===== */
+.galerie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 3rem;
+}
+
+/* ===== CARD ===== */
+.galerie-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.galerie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.galerie-card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.galerie-card h3 {
+    font-size: 1.1rem;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+}
+
+.galerie-card .valeur {
+    display: inline-block;
+    background: #f0c040;
+    color: #1a1a2e;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.galerie-card .pays {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.galerie-card .metal {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* ===== BOUTONS CARD ===== */
+.galerie-card-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.btn-show {
+    background: #1a1a2e;
+    color: white;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn-show:hover {
+    background: #f0c040;
+    color: #1a1a2e;
+}
+
+.btn-edit-card {
+    background: #3a5a8a;
+    color: white;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn-edit-card:hover {
+    background: #2a4a7a;
+}
+
+/* ===== EMPTY ===== */
+.galerie-empty {
+    text-align: center;
+    padding: 4rem;
+    color: #888;
+    font-size: 1.1rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .galerie-header h1 {
+        font-size: 1.8rem;
+    }
+}

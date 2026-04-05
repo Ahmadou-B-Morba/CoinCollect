@@ -11,6 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use App\Repository\VersionRepository;
+use App\Entity\Version;
 
 #[Route('/piece')]
 final class PieceController extends AbstractController
@@ -61,24 +63,50 @@ final class PieceController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_piece_edit', methods: ['GET', 'POST'])]
-    #[IsGranted('ROLE_USER')]
-    public function edit(Request $request, Piece $piece, EntityManagerInterface $entityManager): Response
-    {
-        $form = $this->createForm(PieceType::class, $piece);
-        $form->handleRequest($request);
+#[Route('/{id}/edit', name: 'app_piece_edit', methods: ['GET', 'POST'])]
+#[IsGranted('ROLE_USER')]
+public function edit(Request $request, Piece $piece, EntityManagerInterface $entityManager, VersionRepository $versionRepository): Response
+{
+    // Charger la version existante liée à cette pièce
+    $version = $versionRepository->findOneBy(['piece_id' => $piece]);
+    
+    $form = $this->createForm(PieceType::class, $piece);
+    
+    // Pré-remplir le sous-formulaire version avec les données existantes
+    if ($version) {
+        $form->get('version')->setData($version);
+    }
+    
+    $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_piece_index', [], Response::HTTP_SEE_OTHER);
+    if ($form->isSubmitted() && $form->isValid()) {
+        // Mettre à jour la version existante ou en créer une nouvelle
+        if (!$version) {
+            $version = new Version();
+            $version->setPieceId($piece);
         }
 
-        return $this->render('piece/edit.html.twig', [
-            'piece' => $piece,
-            'form' => $form,
-        ]);
+        $versionData = $form->get('version')->getData();
+        $version->setVersType($versionData->getVersType());
+        $version->setVersDescrip($versionData->getVersDescrip());
+        $version->setVersMassPc($versionData->getVersMassPc());
+        $version->setVersDiamPc($versionData->getVersDiamPc());
+        $version->setVersMetPc($versionData->getVersMetPc());
+        $version->setVersTrancPc($versionData->getVersTrancPc());
+        $version->setVersEdLim($versionData->isVersEdLim());
+        $version->setPaysId($versionData->getPaysId());
+
+        $entityManager->persist($version);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_piece_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    return $this->render('piece/edit.html.twig', [
+        'piece' => $piece,
+        'form' => $form,
+    ]);
+}
 
     #[Route('/{id}', name: 'app_piece_delete', methods: ['POST'])]
     public function delete(Request $request, Piece $piece, EntityManagerInterface $entityManager): Response

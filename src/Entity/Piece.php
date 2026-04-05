@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Entity\Collectionneur;
 use App\Repository\PieceRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: PieceRepository::class)]
 class Piece
@@ -62,5 +64,18 @@ class Piece
     {
         $this->createdBy = $createdBy;
         return $this;
+    }
+
+    #[ORM\OneToMany(targetEntity: Version::class, mappedBy: 'piece_id')]
+    private Collection $versions;
+
+    public function __construct()
+    {
+        $this->versions = new ArrayCollection();
+    }
+
+    public function getVersions(): Collection
+    {
+        return $this->versions;
     }
 }

@@ -1,37 +1,85 @@
 {% extends 'base.html.twig' %}
+{% block title %}Galerie - CoinCollect{% endblock %}
 
-{% block title %}Piece index{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/galerie.css') }}">
+{% endblock %}
 
 {% block body %}
-    <h1>Piece index</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Piece_lib</th>
-                <th>Piece_val_mon</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for piece in pieces %}
-            <tr>
-                <td>{{ piece.id }}</td>
-                <td>{{ piece.pieceLib }}</td>
-                <td>{{ piece.pieceValMon }}</td>
-                <td>
-                    <a href="{{ path('app_piece_show', {'id': piece.id}) }}">show</a>
-                    <a href="{{ path('app_piece_edit', {'id': piece.id}) }}">edit</a>
-                </td>
-            </tr>
+<nav class="navbar">
+    <div class="logo"><a href="{{ path('app_home') }}">🪙 CoinCollect</a></div>
+    <div class="nav-links">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_piece_index') }}">Galerie</a>
+        {% if app.user %}
+            <a href="{{ path('app_piece_new') }}" class="nav-login">+ Ajouter</a>
+            <a href="{{ path('app_logout') }}" class="nav-login">Logout</a>
         {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            <a href="{{ path('app_login') }}" class="nav-login">Login</a>
+        {% endif %}
+    </div>
+</nav>
 
-    <a href="{{ path('app_piece_new') }}">Create new</a>
+<div class="galerie-page">
+    <div class="galerie-header">
+        <h1>🪙 Galerie des pièces</h1>
+        <p>Découvrez toutes les pièces de notre collection</p>
+    </div>
+
+    {% if pieces is empty %}
+        <div class="galerie-empty">
+            <p>😕 Aucune pièce dans la collection pour le moment.</p>
+            {% if app.user %}
+                <a href="{{ path('app_piece_new') }}" class="btn-primary" style="margin-top:1rem; display:inline-block;">
+                    ➕ Ajouter la première pièce
+                </a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="galerie-grid">
+            {% for piece in pieces %}
+            {% set version = piece.versions.first %}
+            <div class="galerie-card">
+                <div class="galerie-card-icon">🪙</div>
+                <h3>{{ piece.pieceLib }}</h3>
+                <span class="valeur">{{ piece.pieceValMon }} €</span>
+
+                {% if version %}
+                <div style="margin-top:0.75rem; text-align:left; font-size:0.85rem; color:#555;">
+                    {% if version.paysId %}
+                        <p> <strong>Pays :</strong> {{ version.paysId.paysNom }}</p>
+                    {% endif %}
+                    {% if version.versType %}
+                        <p> <strong>Type :</strong> {{ version.versType }}</p>
+                    {% endif %}
+                    <p> <strong>Métal :</strong> {{ version.versMetPc }}</p>
+                    <p>〰️ <strong>Tranche :</strong> {{ version.versTrancPc }}</p>
+                    <p><strong>Masse :</strong> {{ version.versMassPc }} g</p>
+                    <p><strong>Diamètre :</strong> {{ version.versDiamPc }} mm</p>
+                    <p> <strong>Description :</strong> {{ version.versDescrip }}</p>
+                    {% if version.isVersEdLim %}
+                        <span class="valeur" style="font-size:0.75rem;">⭐ Édition limitée</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if piece.createdBy %}
+                <div style="margin-top:0.75rem; padding-top:0.75rem; border-top:1px solid #eee;">
+                    <p style="font-size:0.8rem; color:#888; margin-bottom:0.3rem;">👤 Collectionneur</p>
+                    {% set email = piece.createdBy.email %}
+                    <a href="mailto:{{ email }}" style="font-size:0.85rem; color:#1a1a2e; font-weight:bold; text-decoration:none;">
+                        📧 {{ email }}
+                    </a>
+                    <p style="font-size:0.78rem; color:#aaa; margin-top:0.3rem; font-style:italic;">
+                        Contactez-moi si vous êtes intéressé(e) !
+                    </p>
+                </div>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
 {% endblock %}

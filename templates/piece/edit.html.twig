@@ -1,13 +1,83 @@
 {% extends 'base.html.twig' %}
+{% block title %}Modifier {{ piece.pieceLib }} - CoinCollect{% endblock %}
 
-{% block title %}Edit Piece{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/piece.css') }}">
+{% endblock %}
 
 {% block body %}
-    <h1>Edit Piece</h1>
+<nav class="navbar">
+    <div class="logo"><a href="{{ path('app_home') }}">🪙 CoinCollect</a></div>
+    <div class="nav-links">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_piece_index') }}">Galerie</a>
+        <a href="{{ path('app_logout') }}" class="nav-login">Logout</a>
+    </div>
+</nav>
 
-    {{ include('piece/_form.html.twig', {'button_label': 'Update'}) }}
+<div class="piece-page">
 
-    <a href="{{ path('app_piece_index') }}">back to list</a>
+    {{ form_start(form) }}
 
-    {{ include('piece/_delete_form.html.twig') }}
+    <div class="piece-section">
+        <h2>✏️ Modifier la pièce</h2>
+        <div class="piece-form-grid">
+            <div class="piece-form-group">
+                <label>Libellé</label>
+                {{ form_widget(form.piece_lib, {'attr': {'placeholder': 'Ex: Euro 2€...'}}) }}
+            </div>
+            <div class="piece-form-group">
+                <label>Valeur (€)</label>
+                {{ form_widget(form.piece_val_mon, {'attr': {'placeholder': 'Ex: 2.00'}}) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="piece-section">
+        <h2>📋 Modifier la version</h2>
+        <div class="piece-form-grid">
+            <div class="piece-form-group">
+                <label>Type</label>
+                {{ form_widget(form.version.vers_type, {'attr': {'placeholder': 'Ex: Courante...'}}) }}
+            </div>
+            <div class="piece-form-group">
+                <label>Pays</label>
+                {{ form_widget(form.version.pays_id) }}
+            </div>
+            <div class="piece-form-group">
+                <label>Métal</label>
+                {{ form_widget(form.version.vers_met_pc, {'attr': {'placeholder': 'Ex: Or, Argent...'}}) }}
+            </div>
+            <div class="piece-form-group">
+                <label>Tranche</label>
+                {{ form_widget(form.version.vers_tranc_pc, {'attr': {'placeholder': 'Ex: Lisse, Striée...'}}) }}
+            </div>
+            <div class="piece-form-group">
+                <label>Masse (g)</label>
+                {{ form_widget(form.version.vers_mass_pc, {'attr': {'placeholder': 'Ex: 8.50'}}) }}
+            </div>
+            <div class="piece-form-group">
+                <label>Diamètre (mm)</label>
+                {{ form_widget(form.version.vers_diam_pc, {'attr': {'placeholder': 'Ex: 25'}}) }}
+            </div>
+            <div class="piece-form-group full-width">
+                <label>Description</label>
+                {{ form_widget(form.version.vers_descrip, {'attr': {'placeholder': 'Description de la pièce...'}}) }}
+            </div>
+            <div class="piece-form-group piece-checkbox">
+                {{ form_widget(form.version.vers_ed_lim) }}
+                <label>Édition limitée</label>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:1rem; margin-top:1rem;">
+        <button type="submit" class="btn-piece-submit">💾 Sauvegarder</button>
+        <a href="{{ path('app_piece_index') }}" class="btn-edit">← Retour à la galerie</a>
+    </div>
+
+    {{ form_end(form) }}
+
+</div>
 {% endblock %}
