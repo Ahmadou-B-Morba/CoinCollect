@@ -5,7 +5,7 @@
 - **Comptes** : inscription, connexion, déconnexion, « se souvenir de moi »
 - **Profil collectionneur** : affichage des infos (nom, prénom, email) ; modification du profil et du mot de passe
 - **Pièces** : liste de toutes les pièces (visible sans être connecté) ; ajout et modification de pièces (utilisateur connecté) ; détail d’une pièce ; suppression ; chaque pièce peut être liée au collectionneur qui l’a créée ; saisie des infos de **version** (pays, métal, dimensions, etc.) avec la pièce
-- **Référentiels (CRUD complet)** : collectionneurs (back-office), pays, émissions, versions, liaison version ↔ émission (`versionemiss`), collections (lien collectionneur / version avec quantité)
+- **Référentiels (CRUD complet)** : collectionneurs , pays, émissions, versions, liaison version ↔ émission (`versionemiss`), collections (lien collectionneur / version avec quantité)
 
 ---
 
