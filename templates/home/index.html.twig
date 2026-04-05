@@ -35,8 +35,13 @@
 			<h1>Gérez votre collection de pièces</h1>
 			<p>Découvrez, cataloguez et partagez vos pièces rares du monde entier.</p>
 			<div class="hero-buttons">
-				<a href="#galerie" class="btn-primary">Voir la galerie →</a>
-				<a href="#apropos" class="btn-secondary">En savoir plus</a>
+				<a href="{{ path('app_piece_index') }}" class="btn-primary">Voir la galerie →</a>
+				
+				{% if app.user %}
+					<a href="{{ path('app_piece_new') }}" class="btn-secondary">+ Ajouter une pièce</a>
+				{% else %}
+					<a href="{{ path('app_login') }}" class="btn-secondary">+ Ajouter une pièce</a>
+				{% endif %}
 			</div>
 		</div>
 	</section>

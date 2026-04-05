@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/piece')]
 final class PieceController extends AbstractController
@@ -23,6 +24,7 @@ final class PieceController extends AbstractController
     }
 
     #[Route('/new', name: 'app_piece_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_USER')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $piece = new Piece();
@@ -51,6 +53,7 @@ final class PieceController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_piece_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_USER')]
     public function edit(Request $request, Piece $piece, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(PieceType::class, $piece);
