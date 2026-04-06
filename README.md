@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # La liste des derniers ajouts se trouve dans le *dernierAjout.md*
 
 # Projet Web 2 - Symfony
