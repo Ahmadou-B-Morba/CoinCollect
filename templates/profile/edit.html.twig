@@ -1,17 +1,66 @@
 {% extends 'base.html.twig' %}
+{% block title %}Modifier mon profil - CoinCollect{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/profile.css') }}">
+{% endblock %}
 
 {% block body %}
+<nav class="navbar">
+    <div class="logo"><a href="{{ path('app_home') }}">🪙 CoinCollect</a></div>
+    <div class="nav-links">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_piece_index') }}">Galerie</a>
+        <a href="{{ path('app_logout') }}" class="nav-login">Logout</a>
+    </div>
+</nav>
 
-<h1>Modifier mon profil</h1>
+<div class="profile-page">
 
-{{ form_start(form) }}
-    {{ form_row(form.nom) }}
-    {{ form_row(form.prenom) }}
-    {{ form_row(form.email) }}
-    {{ form_row(form.currentPassword) }}
-    {{ form_row(form.plainPassword) }}
+    {% for message in app.flashes('error') %}
+        <div class="alert-error">⚠️ {{ message }}</div>
+    {% endfor %}
 
-    <button type="submit">Enregistrer</button>
-{{ form_end(form) }}
+    {{ form_start(form) }}
 
+    {# ===== INFOS PERSONNELLES ===== #}
+    <div class="profile-form-section">
+        <h2>👤 Informations personnelles</h2>
+        <div class="profile-form-group">
+            <label>Prénom</label>
+            {{ form_widget(form.prenom, {'attr': {'placeholder': 'Votre prénom'}}) }}
+        </div>
+        <div class="profile-form-group">
+            <label>Nom</label>
+            {{ form_widget(form.nom, {'attr': {'placeholder': 'Votre nom'}}) }}
+        </div>
+        <div class="profile-form-group">
+            <label>Email</label>
+            {{ form_widget(form.email, {'attr': {'placeholder': 'votre@email.com'}}) }}
+        </div>
+    </div>
+
+    {# ===== MOT DE PASSE ===== #}
+    <div class="profile-form-section">
+        <h2>🔑 Changer le mot de passe</h2>
+        <p style="color:#aaa; font-size:0.85rem; margin-bottom:1rem;">Laissez vide si vous ne souhaitez pas changer votre mot de passe.</p>
+        <div class="profile-form-group">
+            <label>Mot de passe actuel</label>
+            {{ form_widget(form.currentPassword, {'attr': {'placeholder': 'Mot de passe actuel'}}) }}
+        </div>
+        <div class="profile-form-group">
+            <label>Nouveau mot de passe</label>
+            {{ form_widget(form.plainPassword, {'attr': {'placeholder': 'Nouveau mot de passe'}}) }}
+        </div>
+    </div>
+
+    <div class="profile-actions">
+        <button type="submit" class="btn-profile-submit">💾 Sauvegarder</button>
+        <a href="{{ path('app_profile') }}" class="btn-profile-back">← Retour au profil</a>
+    </div>
+
+    {{ form_end(form) }}
+
+</div>
 {% endblock %}

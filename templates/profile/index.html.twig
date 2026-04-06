@@ -1,13 +1,51 @@
 {% extends 'base.html.twig' %}
+{% block title %}Mon Profil - CoinCollect{% endblock %}
 
-{% block title %}Hello !{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/profile.css') }}">
+{% endblock %}
 
 {% block body %}
-<h1>Mon Profil</h1>
+<nav class="navbar">
+    <div class="logo"><a href="{{ path('app_home') }}">🪙 CoinCollect</a></div>
+    <div class="nav-links">
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_piece_index') }}">Galerie</a>
+        <a href="{{ path('app_piece_new') }}">+ Ajouter</a>
+        <a href="{{ path('app_logout') }}" class="nav-login">Logout</a>
+    </div>
+</nav>
 
-<p><strong>Nom :</strong> {{ user.nom }}</p>
-<p><strong>Prénom :</strong> {{ user.prenom }}</p>
-<p><strong>Email :</strong> {{ user.email }}</p>
+<div class="profile-page">
 
-<a href="{{ path('app_profile_edit') }}">Modifier</a>
+    {# ===== CARD AVATAR ===== #}
+    <div class="profile-card">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-name">{{ user.prenom }} {{ user.nom }}</div>
+        <div class="profile-email">📧 {{ user.email }}</div>
+        <div class="profile-actions" style="justify-content:center;">
+            <a href="{{ path('app_profile_edit') }}" class="btn-profile-edit">✏️ Modifier mon profil</a>
+            <a href="{{ path('app_home') }}" class="btn-profile-back">← Accueil</a>
+        </div>
+    </div>
+
+    {# ===== INFOS ===== #}
+    <div class="profile-infos">
+        <h2>📋 Informations personnelles</h2>
+        <div class="profile-info-row">
+            <span class="profile-info-label">Nom</span>
+            <span class="profile-info-value">{{ user.nom ?? '—' }}</span>
+        </div>
+        <div class="profile-info-row">
+            <span class="profile-info-label">Prénom</span>
+            <span class="profile-info-value">{{ user.prenom ?? '—' }}</span>
+        </div>
+        <div class="profile-info-row">
+            <span class="profile-info-label">Email</span>
+            <span class="profile-info-value">{{ user.email }}</span>
+        </div>
+    </div>
+
+</div>
 {% endblock %}
