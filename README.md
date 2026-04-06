@@ -30,3 +30,4 @@ Le site devra permettre :
 - la possibilité de proposer une pièce à la vente ;
 - la possibilité de proposer une pièce à l’échange ;
 - la consultation des pièces proposées par les autres collectionneurs.
+- Insertion des données dans les tables.
